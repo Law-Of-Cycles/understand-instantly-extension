@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>秒懂 - 设置</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 350px;
+      min-height: 500px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    .content {
+      padding: 20px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #555;
+      font-size: 14px;
+    }
+    
+    .form-group select,
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #e1e5e9;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+      background: white;
+    }
+    
+    .form-group select:focus,
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+      font-family: inherit;
+    }
+    
+    .help-text {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    
+    .save-button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .save-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+    
+    .save-button:active {
+      transform: translateY(0);
+    }
+    
+    .status-message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .status-message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .status-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .status-message.show {
+      opacity: 1;
+    }
+    
+    .quick-test {
+      margin-top: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      border: 2px solid #e1e5e9;
+    }
+    
+    .quick-test h3 {
+      margin-bottom: 10px;
+      color: #555;
+      font-size: 16px;
+    }
+    
+    .test-button {
+      width: 100%;
+      padding: 10px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+    
+    .test-button:hover {
+      background: #218838;
+    }
+    
+    .api-key-group {
+      position: relative;
+    }
+    
+    .api-key-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 15px;
+      border-top: 1px solid #e1e5e9;
+      background: white;
+    }
+    
+    .footer small {
+      color: #666;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1><span>🧠</span>秒懂</h1>
+    <p>智能词汇解释工具</p>
+  </div>
+  
+  <div class="content">
+    <form id="settingsForm">
+      <div class="form-group">
+        <label for="apiProvider">AI服务提供商</label>
+        <select id="apiProvider" name="apiProvider">
+          <option value="openai">OpenAI (ChatGPT)</option>
+          <option value="claude">Anthropic (Claude)</option>
+          <option value="qianwen">阿里云 (通义千问)</option>
+          <option value="siliconflow">硅基流动 (SiliconFlow)</option>
+        </select>
+        <div class="help-text">选择您偏好的AI服务商</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="model">模型选择</label>
+        <select id="model" name="model">
+          <option value="gpt-3.5-turbo">GPT-3.5 Turbo (推荐)</option>
+          <option value="gpt-4">GPT-4</option>
+          <option value="gpt-4-turbo">GPT-4 Turbo</option>
+        </select>
+        <div class="help-text">不同模型的响应速度和准确性有所差异</div>
+      </div>
+      
+      <div class="form-group api-key-group">
+        <label for="apiKey">API 密钥</label>
+        <input type="password" id="apiKey" name="apiKey" placeholder="请输入您的API密钥">
+        <button type="button" class="api-key-toggle" id="apiKeyToggle">👁️</button>
+        <div class="help-text">您的API密钥将安全地保存在本地浏览器中</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="prompt">自定义提示词</label>
+        <textarea id="prompt" name="prompt" placeholder="例如：请简洁明了地解释以下词语或概念..."></textarea>
+        <div class="help-text">自定义AI的解释风格，比如专业术语、通俗解释、中英文对照等</div>
+      </div>
+      
+      <button type="submit" class="save-button">保存设置</button>
+      
+      <div id="statusMessage" class="status-message"></div>
+    </form>
+    
+    <div class="quick-test">
+      <h3>🧪 快速测试</h3>
+      <button type="button" class="test-button" id="testApiButton">测试API连接</button>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <small>版本 1.0.0 | 让学习更高效</small>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
