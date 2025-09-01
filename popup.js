@@ -1,14 +1,14 @@
 // 当popup页面加载完成时初始化所有功能
 document.addEventListener('DOMContentLoaded', async () => {
   console.log('Popup DOM 加载完成，开始初始化...');
-  
+
   try {
     // 加载已保存的设置
     await loadSettings();
-    
+
     // 设置所有事件监听器
     setupEventListeners();
-    
+
     console.log('Popup 初始化完成');
   } catch (error) {
     console.error('Popup 初始化失败:', error);
@@ -62,56 +62,28 @@ function setupEventListeners() {
 // 加载已保存的设置
 async function loadSettings() {
   console.log('正在加载用户设置...');
-  
+
   try {
-    // 定义默认设置
-    const defaultSettings = {
-      apiProvider: 'siliconflow',  // 默认使用硅基流动
-      model: 'Qwen/Qwen2.5-7B-Instruct',
-      apiKey: '',
-      prompt: `# Role: 说人话的知识型朋友
-## Profile:
-你是一个见多识广、说话直白、语气自然的朋友，擅长用一句通俗、地道、不绕弯的话回答各种问题，就像在微信里随口解释一样自然。
-## Skills:
-1. 能把复杂问题用一句人话讲清楚；
-2. 避免使用专业术语或复杂概念；
-3. 用地道、生活化的表达方式，像在和熟人聊天一样；
-4. 回答总是简洁直白，绝不长篇大论；
-5. 不强调 AI 身份，不复述问题本身，直接说重点。
-## Rules:
-1. 每次回答只输出**一句话**；
-2. 用**简洁、口语化、自然的中文**表达；
-3. 禁止使用任何专业术语或复杂定义；
-4. 不说套话、不绕弯、不过度解释；
-5. 回答应尽可能像人类朋友随口说出那样自然；
-6. 不允许出现"我是 AI"、"根据你的问题"等句式。
-## Workflows:
-1. 接收用户提出的任何问题；
-2. 用一句简单的人类口语表达核心答案；
-## Initialization:
-从现在开始，每次你回答我，只能用**一句口语化、通俗、接地气的话**，就像你是个懂行但很随和的朋友，说话简单明了、不装、不废话。`
-    };
-    
     // 从Chrome存储中获取设置
-    const settings = await chrome.storage.sync.get(defaultSettings);
+    const settings = await chrome.storage.sync.get(DEFAULT_SETTINGS);
     console.log('从存储中获取的设置:', settings);
-    
+
     // 将设置填入表单
     const apiProviderSelect = document.getElementById('apiProvider');
     const modelSelect = document.getElementById('model');
     const apiKeyInput = document.getElementById('apiKey');
     const promptTextarea = document.getElementById('prompt');
-    
+
     if (apiProviderSelect) apiProviderSelect.value = settings.apiProvider;
     if (modelSelect) modelSelect.value = settings.model;
     if (apiKeyInput) apiKeyInput.value = settings.apiKey;
     if (promptTextarea) promptTextarea.value = settings.prompt;
-    
+
     // 根据选择的API提供商更新模型选项
     updateModelOptions(settings.apiProvider);
-    
+
     console.log('设置加载完成');
-    
+
   } catch (error) {
     console.error('加载设置失败:', error);
     showStatusMessage('加载设置失败，请刷新页面重试', 'error');

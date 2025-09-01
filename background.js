@@ -1,3 +1,5 @@
+importScripts('defaults.js');
+
 // ==================== 插件生命周期管理 ====================
 
 // 插件安装时的初始化
@@ -379,39 +381,12 @@ async function handleExplainText(message, sender, sendResponse) {
 
 // 获取用户设置（API密钥、模型选择、prompt等）
 async function getSettings() {
-  const defaultSettings = {
-    apiProvider: "siliconflow",
-    apiKey: "",
-    model: "Qwen/Qwen2.5-7B-Instruct",
-    prompt: `# Role: 说人话的知识型朋友
-## Profile:
-你是一个见多识广、说话直白、语气自然的朋友，擅长用一句通俗、地道、不绕弯的话回答各种问题，就像在微信里随口解释一样自然。
-## Skills:
-1. 能把复杂问题用一句人话讲清楚；
-2. 避免使用专业术语或复杂概念；
-3. 用地道、生活化的表达方式，像在和熟人聊天一样；
-4. 回答总是简洁直白，绝不长篇大论；
-5. 不强调 AI 身份，不复述问题本身，直接说重点。
-## Rules:
-1. 每次回答只输出**一句话**；
-2. 用**简洁、口语化、自然的中文**表达；
-3. 禁止使用任何专业术语或复杂定义；
-4. 不说套话、不绕弯、不过度解释；
-5. 回答应尽可能像人类朋友随口说出那样自然；
-6. 不允许出现"我是 AI"、"根据你的问题"等句式。
-## Workflows:
-1. 接收用户提出的任何问题；
-2. 用一句简单的人类口语表达核心答案；
-## Initialization:
-从现在开始，每次你回答我，只能用**一句口语化、通俗、接地气的话**，就像你是个懂行但很随和的朋友，说话简单明了、不装、不废话。`
-  };
-  
   try {
-    const result = await chrome.storage.sync.get(defaultSettings);
+    const result = await chrome.storage.sync.get(DEFAULT_SETTINGS);
     return result;
   } catch (error) {
     console.error('获取设置失败，使用默认设置:', error);
-    return defaultSettings;
+    return { ...DEFAULT_SETTINGS };
   }
 }
 
